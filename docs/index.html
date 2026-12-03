@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap Pro — Extract Any Web Table or List to Excel, CSV, Markdown</title>
+  <meta name="description" content="One-click browser extension to capture, clean, stitch, and export HTML tables and repeating card lists to Excel (.xlsx), CSV, JSON, and Markdown. 100% local & private." />
+  <style>
+    :root { --bg:#070d19; --card:#0f172a; --border:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#14b8a6; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 22px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--border); }
+    .brand { font-weight:800; font-size:19px; display:flex; align-items:center; gap:10px; }
+    .brand-dot { width:14px; height:14px; border-radius:4px; background:linear-gradient(135deg,#14b8a6,#38bdf8); display:inline-block; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:22px; font-size:14px; font-weight:500; }
+    nav a:hover { color:var(--text); }
+    .hero { text-align:center; padding:74px 0 56px; }
+    .pill { display:inline-block; font-size:12px; font-weight:700; color:#2dd4bf; background:rgba(20,184,166,.12); border:1px solid rgba(20,184,166,.35); padding:4px 12px; border-radius:999px; margin-bottom:18px; }
+    h1 { font-size:44px; line-height:1.14; letter-spacing:-0.02em; margin-bottom:16px; }
+    h1 span { color:#2dd4bf; }
+    .lead { color:var(--muted); font-size:18px; max-width:660px; margin:0 auto 28px; }
+    .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn { padding:12px 22px; border-radius:9px; font-weight:700; font-size:15px; text-decoration:none; display:inline-block; }
+    .btn-primary { background:var(--accent); color:#042f2e; }
+    .btn-primary:hover { background:#0d9488; color:#fff; }
+    .btn-ghost { border:1px solid var(--border); color:var(--text); background:var(--card); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; padding:36px 0 60px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; }
+    .card h3 { font-size:17px; margin-bottom:8px; color:#f8fafc; }
+    .card p { color:var(--muted); font-size:14px; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:22px; padding:20px 0 74px; }
+    .price-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; }
+    .price-card.featured { border-color:var(--accent); box-shadow:0 0 36px rgba(20,184,166,.14); }
+    .price { font-size:38px; font-weight:800; margin:10px 0; }
+    .price small { font-size:14px; color:var(--muted); font-weight:500; }
+    ul.feats { list-style:none; margin:18px 0 24px; }
+    ul.feats li { padding:5px 0; color:#cbd5e1; font-size:14px; }
+    ul.feats li::before { content:"✓ "; color:var(--accent); font-weight:700; }
+    footer { border-top:1px solid var(--border); padding:28px 0; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    footer a { color:var(--muted); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><span class="brand-dot"></span>TableSnap Pro</div>
+      <div>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">100% LOCAL · ZERO CLOUD TRACKING · EDGE · FIREFOX · CHROME</div>
+      <h1>Snap any web table or card list into <span>clean Excel &amp; CSV</span></h1>
+      <p class="lead">Stop fighting messy copy-paste. TableSnap Pro automatically detects HTML tables and modern div card grids, cleans numbers &amp; duplicates locally, stitches paginated pages, and exports native .xlsx in one click.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Get TableSnap Pro ($14.99 Lifetime)</a>
+        <a class="btn btn-ghost" href="https://github.com/dingrui19961202-web/tablesnap-pro" target="_blank" rel="noreferrer">View Documentation</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Tables + Modern Card Grids</h3>
+        <p>Detects classic HTML tables (with colspan/rowspan) AND modern React/Tailwind repeating card lists on e-commerce, directories, job boards, and SaaS dashboards.</p>
+      </div>
+      <div class="card">
+        <h3>Visual Point-and-Click Picker</h3>
+        <p>Hover any section on any webpage to preview row &amp; column counts live, then click once to snap cleanly without writing XPath or CSS selectors.</p>
+      </div>
+      <div class="card">
+        <h3>Built-in Data Cleaner</h3>
+        <p>Trim whitespace, drop empty rows, deduplicate entries, strip currency symbols into clean numeric cells, toggle individual columns, and extract embedded URLs.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-Page Stitch Buffer</h3>
+        <p>Click "+ Append" across paginated search results to combine 5, 10, or 50 pages into a single clean spreadsheet before exporting.</p>
+      </div>
+      <div class="card">
+        <h3>Native Excel (.xlsx) &amp; UTF-8 CSV</h3>
+        <p>Generates real styled Excel workbooks with frozen headers and auto-fitted columns, UTF-8 BOM CSV (zero garbled Chinese/Unicode), Markdown tables, and JSON.</p>
+      </div>
+      <div class="card">
+        <h3>100% Local &amp; Private</h3>
+        <p>All DOM parsing, cleaning, and file generation run strictly inside your browser. Zero scraped page data ever leaves your computer.</p>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 style="text-align:center;font-size:28px;margin-bottom:24px;">Simple, Honest Pricing — No Monthly Traps</h2>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0 <small>forever</small></div>
+          <ul class="feats">
+            <li>Auto-detect all HTML &lt;table&gt; elements</li>
+            <li>Copy to Clipboard (TSV), CSV (UTF-8 BOM), Markdown</li>
+            <li>Trim, drop empty rows, deduplicate &amp; column toggle</li>
+            <li>Up to 50 rows per export</li>
+            <li>100% local &amp; private</li>
+          </ul>
+          <a class="btn btn-ghost" style="width:100%;text-align:center;" href="https://github.com/dingrui19961202-web/tablesnap-pro">Install Free Extension</a>
+        </div>
+        <div class="price-card featured">
+          <h3>TableSnap Pro</h3>
+          <div class="price">$14.99 <small>one-time lifetime</small></div>
+          <ul class="feats">
+            <li>Unlimited rows per export</li>
+            <li>Smart repeating &lt;div&gt; card &amp; grid list extractor</li>
+            <li>Multi-page Stitch Buffer across paginated pages</li>
+            <li>Native styled Excel (.xlsx) &amp; JSON export</li>
+            <li>Currency &amp; Number Cleaner formatter</li>
+            <li>Lifetime updates across Edge, Firefox &amp; Chrome</li>
+          </ul>
+          <a id="creemCheckoutBtn" class="btn btn-primary" style="width:100%;text-align:center;" href="mailto:341541077+dingrui19961202-web@users.noreply.github.com?subject=TableSnap%20Pro%20License">Buy Lifetime License — $14.99</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 TableSnap Pro. Runs 100% locally in your browser.</span>
+      <div>
+        <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="https://github.com/dingrui19961202-web/tablesnap-pro/issues">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

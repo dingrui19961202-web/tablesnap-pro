@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="TableSnap" class="logo" />
+        <div>
+          <h1>TableSnap <span id="planBadge" class="badge badge-free">FREE</span></h1>
+          <p id="pageMeta" class="subtitle">Scanning active page...</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnPick" class="btn btn-ghost" title="Visually pick any table or card list on page">Pick</button>
+        <button id="btnUpgrade" class="btn btn-pro">Pro</button>
+      </div>
+    </header>
+
+    <!-- License / Upgrade Drawer -->
+    <section id="proDrawer" class="drawer hidden">
+      <div class="drawer-head">
+        <strong id="drawerTitle">Unlock TableSnap Pro — $14.99 Lifetime</strong>
+        <button id="btnCloseDrawer" class="icon-btn">&times;</button>
+      </div>
+      <ul class="pro-perks">
+        <li>Unlimited rows (no 50-row Free cap)</li>
+        <li>Smart Repeating Card/Grid List extraction (non-table divs)</li>
+        <li>Multi-Page Stitch Buffer (capture across paginated pages)</li>
+        <li>Native Excel (.xlsx), JSON export &amp; Number Cleaner</li>
+      </ul>
+      <div id="licenseForm" class="license-row">
+        <input id="licenseInput" type="text" placeholder="Enter Creem license key..." />
+        <button id="btnActivate" class="btn btn-primary">Activate</button>
+      </div>
+      <div id="licenseActiveBox" class="license-active hidden">
+        <span>Pro Active (<code id="maskedKey"></code>)</span>
+        <button id="btnDeactivate" class="btn btn-ghost btn-xs">Deactivate</button>
+      </div>
+      <p id="licenseStatus" class="status-msg"></p>
+      <a id="buyLink" class="btn btn-primary btn-block" target="_blank" rel="noreferrer">
+        Get Lifetime License ($14.99 one-time) &rarr;
+      </a>
+    </section>
+
+    <!-- Detected datasets selector -->
+    <section class="section">
+      <div class="section-head">
+        <span class="label">Detected on Page (<span id="datasetCount">0</span>)</span>
+        <button id="btnRescan" class="link-btn">Rescan</button>
+      </div>
+      <div id="datasetList" class="dataset-list"></div>
+    </section>
+
+    <!-- Multi-page capture buffer -->
+    <section id="bufferBar" class="buffer-bar">
+      <div class="buffer-info">
+        <span class="dot"></span>
+        <span>Multi-Page Buffer: <strong id="bufferCount">0</strong> rows (<span id="bufferPages">0</span> pages)</span>
+      </div>
+      <div class="buffer-btns">
+        <button id="btnAppend" class="btn btn-ghost btn-xs">+ Append <span class="tag-pro">PRO</span></button>
+        <button id="btnUseBuffer" class="btn btn-ghost btn-xs hidden">Export Buffer</button>
+        <button id="btnClearBuffer" class="btn btn-ghost btn-xs hidden">Clear</button>
+      </div>
+    </section>
+
+    <!-- Data cleaner toggles -->
+    <section class="section cleaner-bar">
+      <label class="chip"><input type="checkbox" id="optTrim" checked /> Trim</label>
+      <label class="chip"><input type="checkbox" id="optDropEmpty" checked /> Drop Empty</label>
+      <label class="chip"><input type="checkbox" id="optDedupe" /> Dedupe</label>
+      <label class="chip"><input type="checkbox" id="optLinks" /> Extract URLs</label>
+      <label class="chip"><input type="checkbox" id="optCleanNums" /> Clean Numbers <span class="tag-pro">PRO</span></label>
+    </section>
+
+    <!-- Column selector -->
+    <section id="colSection" class="section hidden">
+      <div class="section-head">
+        <span class="label">Columns</span>
+        <button id="btnAllCols" class="link-btn">Select All</button>
+      </div>
+      <div id="colPills" class="col-pills"></div>
+    </section>
+
+    <!-- Live preview table -->
+    <section class="preview-wrap">
+      <div id="emptyState" class="empty-state">
+        No tables detected yet. Click <strong>Pick</strong> to select any table or list directly on the page.
+      </div>
+      <table id="previewTable" class="preview-table hidden">
+        <thead id="previewHead"></thead>
+        <tbody id="previewBody"></tbody>
+      </table>
+    </section>
+
+    <div id="limitNotice" class="limit-notice hidden">
+      Free mode exports up to 50 rows (<span id="totalRowsHint"></span> total found).
+      <button id="btnNoticeUpgrade" class="link-btn">Unlock Unlimited &rarr;</button>
+    </div>
+
+    <!-- Export toolbar -->
+    <footer class="export-bar">
+      <button id="btnCopy" class="btn btn-secondary" disabled>Copy</button>
+      <button id="btnCsv" class="btn btn-secondary" disabled>CSV</button>
+      <button id="btnMd" class="btn btn-secondary" disabled>MD</button>
+      <button id="btnJson" class="btn btn-secondary" disabled>JSON <span class="tag-pro">PRO</span></button>
+      <button id="btnXlsx" class="btn btn-primary" disabled>Excel .xlsx <span class="tag-pro-inv">PRO</span></button>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
