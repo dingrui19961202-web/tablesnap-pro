@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "TableSnap Pro — Web Table & List to Excel, CSV, Markdown",
+  "name": "TableSnap Pro — Web Table & List to Excel",
   "short_name": "TableSnap Pro",
   "version": "1.0.0",
   "description": "One-click extract, clean, and export any HTML table or repeating card list to Excel (.xlsx), CSV, JSON, or Markdown. 100% local & private.",
