@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Regex Tester & Match-to-Excel (.xlsx) / CSV Extractor — TableSnap</title>
+  <meta name="description" content="Test JavaScript regular expressions live, preview capture groups in a clean table, and export every extracted email, SKU, price, or log match directly to Excel (.xlsx)." />
+  <link rel="canonical" href="https://tablesnappro.xyz/tools/regex-tester-extractor.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Regex Tester & Structured Match-to-Excel Extractor","url":"https://tablesnappro.xyz/tools/regex-tester-extractor.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>
+:root { --bg:#070d19; --card:#0f172a; --border:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#14b8a6; --indigo:#6366f1; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; line-height:1.6; }
+.wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+.brand { font-weight:800; font-size:18px; color:#f8fafc; text-decoration:none; display:flex; align-items:center; gap:8px; }
+.dot { width:12px; height:12px; border-radius:3px; background:linear-gradient(135deg,#14b8a6,#38bdf8); display:inline-block; }
+nav .links a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:13.5px; font-weight:500; }
+nav .links a:hover { color:#fff; }
+.head { padding:34px 0 18px; }
+.pill { display:inline-block; font-size:11px; font-weight:700; color:#2dd4bf; background:rgba(20,184,166,.12); border:1px solid rgba(20,184,166,.35); padding:3px 10px; border-radius:999px; margin-bottom:12px; }
+.pill.seo { color:#a5b4fc; background:rgba(99,102,241,.14); border-color:rgba(99,102,241,.4); }
+h1 { font-size:31px; line-height:1.2; margin-bottom:10px; }
+.lead { color:var(--muted); font-size:15.5px; max-width:740px; }
+.workspace { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin:18px 0 26px; }
+textarea, input[type="text"], input[type="url"], select { width:100%; background:#060a14; color:#e2e8f0; border:1px solid var(--border); border-radius:9px; padding:11px 13px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; }
+textarea { min-height:150px; resize:vertical; }
+.two-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-bottom:12px; }
+.field label { display:block; font-size:12.5px; color:#cbd5e1; margin-bottom:5px; font-weight:600; }
+.controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin:14px 0; }
+.opts { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:#cbd5e1; }
+.opts label { display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+.btns { display:flex; flex-wrap:wrap; gap:8px; }
+.btn { border:1px solid transparent; border-radius:8px; padding:9px 15px; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+.btn-primary { background:var(--accent); color:#042f2e; }
+.btn-indigo { background:var(--indigo); color:#fff; }
+.btn-sec { background:#1e293b; color:#f1f5f9; border-color:#334155; }
+.status { font-size:13px; color:#2dd4bf; margin:8px 0; min-height:20px; }
+.status.err { color:#f87171; }
+.preview-box { max-height:310px; overflow:auto; border:1px solid var(--border); border-radius:10px; background:#060a14; margin-top:12px; }
+table { width:100%; border-collapse:collapse; font-size:12.5px; }
+th, td { border:1px solid #1e293b; padding:7px 10px; text-align:left; white-space:nowrap; }
+th { background:#0f172a; color:#2dd4bf; position:sticky; top:0; }
+pre.out-code { padding:14px; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#e2e8f0; white-space:pre-wrap; word-break:break-word; overflow:auto; }
+.upsell { background:linear-gradient(135deg,rgba(20,184,166,.12),rgba(15,23,42,.95)); border:1px solid rgba(20,184,166,.4); border-radius:14px; padding:22px; margin:24px 0 30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.upsell.seo { background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(15,23,42,.95)); border-color:rgba(99,102,241,.45); }
+.upsell h3 { font-size:18px; margin-bottom:4px; }
+.upsell p { color:var(--muted); font-size:14px; max-width:560px; }
+.related { margin:10px 0 34px; }
+.related h2 { font-size:18px; margin-bottom:12px; }
+.rel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
+.rel-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--text); font-size:13.5px; font-weight:600; }
+.rel-card:hover { border-color:var(--accent); color:#2dd4bf; }
+.faq { margin:10px 0 44px; }
+.faq h2 { font-size:19px; margin-bottom:10px; }
+.faq p { color:var(--muted); font-size:14px; margin-bottom:12px; }
+footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html"><span class="dot"></span>TableSnap Studio</a>
+      <div class="links">
+        <a href="../index.html#free-tools">All 26 Free Tools</a>
+        <a href="../sheetsnap.html">SheetSnap VSX</a>
+        <a href="../siteaudit.html">SiteAudit Snap</a>
+        <a href="../index.html#pricing" style="color:#2dd4bf;">All-Access ($29.99)</a>
+      </div>
+    </nav>
+    <section class="head">
+      <div class="pill">100% CLIENT-SIDE · ZERO UPLOAD · INSTANT</div>
+      <h1>Regex Tester & Structured Match-to-Excel Extractor</h1>
+      <p class="lead">Test JavaScript regular expressions live, preview capture groups in a clean table, and export every extracted email, SKU, price, or log match directly to Excel (.xlsx).</p>
+    </section>
+    <section class="workspace"><div class="two-col">
+      <div class="field"><label>Regular Expression Pattern</label><input type="text" id="rxPat" value="([\w.-]+@[\w.-]+\.\w+)\s*-\s*\$([0-9,.]+)" /></div>
+      <div class="field"><label>Flags</label><input type="text" id="rxFlags" value="gm" /></div>
+    </div>
+    <div class="field"><label>Source Text / Logs</label><textarea id="rxTxt">Order #101: alice@acme.io - $149.00
+Order #102: bob.patel@kestrel.dev - $1,250.50
+Order #103: carol@northstar.ai - $29.99</textarea></div>
+    <div class="controls">
+      <div id="status" class="status"></div>
+      <div class="btns">
+        <button id="bCsv" class="btn btn-sec">Export Matches CSV</button>
+        <button id="bXlsx" class="btn btn-primary">Export Matches to Excel (.xlsx)</button>
+      </div>
+    </div>
+    <div id="preview" class="preview-box"></div></section>
+    <section class="upsell"><div><h3>Automate web tables &amp; IDE data exports in 1 click</h3><p>Get TableSnap Pro (browser) + SheetSnap VSX (Cursor/VS Code) + SiteAudit Snap Pro with one $29.99 lifetime pass.</p></div><div class="btns"><a class="btn btn-sec" href="../sheetsnap.html">SheetSnap IDE Extension</a><a class="btn btn-primary" href="https://www.creem.io/product/prod_6e65iaefnTEux23nBBGNTg" target="_blank" rel="noreferrer">All-Access Pass ($29.99)</a></div></section>
+    <section class="related"><h2>More Free Local Tools</h2><div class="rel-grid"><a class="rel-card" href="html-table-to-excel.html">HTML Table → Excel &rarr;</a><a class="rel-card" href="json-to-excel.html">JSON → Excel (.xlsx) &rarr;</a><a class="rel-card" href="csv-to-markdown.html">CSV → Markdown &rarr;</a><a class="rel-card" href="clean-csv-online.html">Online CSV Cleaner &rarr;</a><a class="rel-card" href="sql-insert-to-csv.html">SQL INSERT → CSV &rarr;</a><a class="rel-card" href="meta-tag-generator.html">SEO Meta & OG Generator &rarr;</a><a class="rel-card" href="schema-jsonld-generator.html">Schema JSON-LD Builder &rarr;</a><a class="rel-card" href="utm-link-builder.html">Batch UTM Link Builder &rarr;</a></div></section>
+    <section class="faq"><h2>How It Works &amp; Privacy</h2><p>Extract emails, invoice IDs, server log timestamps, or prices from messy text dumps directly into structured Excel columns without writing Python scripts.</p></section>
+    <footer>
+      <span>&copy; 2026 TableSnap Studio · tablesnappro.xyz</span>
+      <div><a href="../index.html">Home</a> &nbsp;·&nbsp; <a href="../sheetsnap.html">SheetSnap VSX</a> &nbsp;·&nbsp; <a href="../privacy.html">Privacy</a></div>
+    </footer>
+  </div>
+  <script type="module">import { buildXlsx, downloadFile, toCSV } from "./tool-bundle.js";
+    function extract() {
+      const pat = document.getElementById("rxPat").value;
+      let flags = document.getElementById("rxFlags").value.replace(/[^gimsuy]/g, "");
+      if (!flags.includes("g")) flags += "g";
+      const re = new RegExp(pat, flags);
+      const matches = Array.from(document.getElementById("rxTxt").value.matchAll(re));
+      const maxG = matches.reduce((m, x) => Math.max(m, x.length), 1);
+      const headers = ["full_match", ...Array.from({ length: maxG - 1 }, (_, i) => `group_${i + 1}`)];
+      const rows = matches.map(m => headers.map((_, i) => m[i] ?? ""));
+      return { headers, rows };
+    }
+    function render() {
+      const st = document.getElementById("status"), box = document.getElementById("preview"); box.replaceChildren();
+      try {
+        const d = extract();
+        st.className = "status"; st.textContent = `Found ${d.rows.length} matches (${d.headers.length - 1} capture groups)`;
+        const tbl = document.createElement("table"), thd = document.createElement("thead"), hr = document.createElement("tr");
+        d.headers.forEach(h => { const th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+        thd.appendChild(hr); tbl.appendChild(thd);
+        const tb = document.createElement("tbody");
+        d.rows.slice(0, 100).forEach(r => { const tr = document.createElement("tr"); r.forEach(c => { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); }); tb.appendChild(tr); });
+        tbl.appendChild(tb); box.appendChild(tbl);
+      } catch (e) { st.className = "status err"; st.textContent = "Regex Error: " + e.message; }
+    }
+    ["rxPat","rxFlags","rxTxt"].forEach(id => document.getElementById(id).oninput = render);
+    document.getElementById("bCsv").onclick = () => { const d = extract(); downloadFile(toCSV(d.headers, d.rows), "regex_matches.csv", "text/csv;charset=utf-8"); };
+    document.getElementById("bXlsx").onclick = () => { const d = extract(); downloadFile(buildXlsx(d.headers, d.rows, "Matches"), "regex_matches.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); };
+    render();</script>
+</body>
+</html>

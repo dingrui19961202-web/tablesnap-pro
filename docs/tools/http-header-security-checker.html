@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free HTTP Security Headers & CSP Policy Generator — TableSnap</title>
+  <meta name="description" content="Generate production-ready security headers (HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy) for Nginx, Cloudflare Workers, Vercel, and Netlify." />
+  <link rel="canonical" href="https://tablesnappro.xyz/tools/http-header-security-checker.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HTTP Security Headers & Content-Security-Policy Generator","url":"https://tablesnappro.xyz/tools/http-header-security-checker.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>
+:root { --bg:#070d19; --card:#0f172a; --border:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#14b8a6; --indigo:#6366f1; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; line-height:1.6; }
+.wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+.brand { font-weight:800; font-size:18px; color:#f8fafc; text-decoration:none; display:flex; align-items:center; gap:8px; }
+.dot { width:12px; height:12px; border-radius:3px; background:linear-gradient(135deg,#14b8a6,#38bdf8); display:inline-block; }
+nav .links a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:13.5px; font-weight:500; }
+nav .links a:hover { color:#fff; }
+.head { padding:34px 0 18px; }
+.pill { display:inline-block; font-size:11px; font-weight:700; color:#2dd4bf; background:rgba(20,184,166,.12); border:1px solid rgba(20,184,166,.35); padding:3px 10px; border-radius:999px; margin-bottom:12px; }
+.pill.seo { color:#a5b4fc; background:rgba(99,102,241,.14); border-color:rgba(99,102,241,.4); }
+h1 { font-size:31px; line-height:1.2; margin-bottom:10px; }
+.lead { color:var(--muted); font-size:15.5px; max-width:740px; }
+.workspace { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin:18px 0 26px; }
+textarea, input[type="text"], input[type="url"], select { width:100%; background:#060a14; color:#e2e8f0; border:1px solid var(--border); border-radius:9px; padding:11px 13px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; }
+textarea { min-height:150px; resize:vertical; }
+.two-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-bottom:12px; }
+.field label { display:block; font-size:12.5px; color:#cbd5e1; margin-bottom:5px; font-weight:600; }
+.controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin:14px 0; }
+.opts { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:#cbd5e1; }
+.opts label { display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+.btns { display:flex; flex-wrap:wrap; gap:8px; }
+.btn { border:1px solid transparent; border-radius:8px; padding:9px 15px; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+.btn-primary { background:var(--accent); color:#042f2e; }
+.btn-indigo { background:var(--indigo); color:#fff; }
+.btn-sec { background:#1e293b; color:#f1f5f9; border-color:#334155; }
+.status { font-size:13px; color:#2dd4bf; margin:8px 0; min-height:20px; }
+.status.err { color:#f87171; }
+.preview-box { max-height:310px; overflow:auto; border:1px solid var(--border); border-radius:10px; background:#060a14; margin-top:12px; }
+table { width:100%; border-collapse:collapse; font-size:12.5px; }
+th, td { border:1px solid #1e293b; padding:7px 10px; text-align:left; white-space:nowrap; }
+th { background:#0f172a; color:#2dd4bf; position:sticky; top:0; }
+pre.out-code { padding:14px; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#e2e8f0; white-space:pre-wrap; word-break:break-word; overflow:auto; }
+.upsell { background:linear-gradient(135deg,rgba(20,184,166,.12),rgba(15,23,42,.95)); border:1px solid rgba(20,184,166,.4); border-radius:14px; padding:22px; margin:24px 0 30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.upsell.seo { background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(15,23,42,.95)); border-color:rgba(99,102,241,.45); }
+.upsell h3 { font-size:18px; margin-bottom:4px; }
+.upsell p { color:var(--muted); font-size:14px; max-width:560px; }
+.related { margin:10px 0 34px; }
+.related h2 { font-size:18px; margin-bottom:12px; }
+.rel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
+.rel-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--text); font-size:13.5px; font-weight:600; }
+.rel-card:hover { border-color:var(--accent); color:#2dd4bf; }
+.faq { margin:10px 0 44px; }
+.faq h2 { font-size:19px; margin-bottom:10px; }
+.faq p { color:var(--muted); font-size:14px; margin-bottom:12px; }
+footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html"><span class="dot"></span>TableSnap Studio</a>
+      <div class="links">
+        <a href="../index.html#free-tools">All 26 Free Tools</a>
+        <a href="../sheetsnap.html">SheetSnap VSX</a>
+        <a href="../siteaudit.html">SiteAudit Snap</a>
+        <a href="../index.html#pricing" style="color:#2dd4bf;">All-Access ($29.99)</a>
+      </div>
+    </nav>
+    <section class="head">
+      <div class="pill seo">FREE TECHNICAL SEO & DEV TOOL · 100% LOCAL</div>
+      <h1>HTTP Security Headers & Content-Security-Policy Generator</h1>
+      <p class="lead">Generate production-ready security headers (HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy) for Nginx, Cloudflare Workers, Vercel, and Netlify.</p>
+    </section>
+    <section class="workspace"><div class="two-col">
+      <div class="field"><label>Allowed Script Origins (space-separated)</label><input type="text" id="hScr" value="'self' https://www.googletagmanager.com" /></div>
+      <div class="field"><label>Output Format</label><select id="hFmt">
+        <option value="headers">Cloudflare Pages / Netlify (_headers)</option>
+        <option value="nginx">Nginx (add_header)</option>
+        <option value="vercel">Vercel (vercel.json)</option>
+      </select></div>
+    </div>
+    <div class="controls">
+      <div class="opts">
+        <label><input type="checkbox" id="oHsts" checked /> Strict-Transport-Security (HSTS)</label>
+        <label><input type="checkbox" id="oFrame" checked /> X-Frame-Options: DENY</label>
+        <label><input type="checkbox" id="oNosniff" checked /> X-Content-Type-Options: nosniff</label>
+      </div>
+      <div class="btns"><button id="bCopy" class="btn btn-indigo">Copy Security Config</button></div>
+    </div>
+    <div id="status" class="status">Ready to paste into your server or CDN config</div>
+    <div class="preview-box"><pre id="out" class="out-code"></pre></div></section>
+    <section class="upsell seo"><div><h3>Audit any webpage's SEO, Pixels, Schema &amp; WCAG in 1 click</h3><p>SiteAudit Snap Pro inspects live pages locally and exports executive PDF/HTML, CSV &amp; JSON client reports.</p></div><div class="btns"><a class="btn btn-sec" href="https://addons.mozilla.org/en-US/firefox/addon/siteaudit-snap-pro/" target="_blank" rel="noreferrer">Install SiteAudit Snap</a><a class="btn btn-indigo" href="https://www.creem.io/product/prod_4UM90NNAmyBjKvUPbN62Lr" target="_blank" rel="noreferrer">Get Pro ($19.99)</a></div></section>
+    <section class="related"><h2>More Free Local Tools</h2><div class="rel-grid"><a class="rel-card" href="html-table-to-excel.html">HTML Table → Excel &rarr;</a><a class="rel-card" href="json-to-excel.html">JSON → Excel (.xlsx) &rarr;</a><a class="rel-card" href="csv-to-markdown.html">CSV → Markdown &rarr;</a><a class="rel-card" href="clean-csv-online.html">Online CSV Cleaner &rarr;</a><a class="rel-card" href="sql-insert-to-csv.html">SQL INSERT → CSV &rarr;</a><a class="rel-card" href="meta-tag-generator.html">SEO Meta & OG Generator &rarr;</a><a class="rel-card" href="schema-jsonld-generator.html">Schema JSON-LD Builder &rarr;</a><a class="rel-card" href="utm-link-builder.html">Batch UTM Link Builder &rarr;</a></div></section>
+    <section class="faq"><h2>How It Works &amp; Privacy</h2><p>Strong security headers protect visitors from clickjacking and XSS while improving Lighthouse & technical site audit scores.</p></section>
+    <footer>
+      <span>&copy; 2026 TableSnap Studio · tablesnappro.xyz</span>
+      <div><a href="../index.html">Home</a> &nbsp;·&nbsp; <a href="../sheetsnap.html">SheetSnap VSX</a> &nbsp;·&nbsp; <a href="../privacy.html">Privacy</a></div>
+    </footer>
+  </div>
+  <script type="module">function build() {
+      const scr = document.getElementById("hScr").value.trim() || "'self'";
+      const fmt = document.getElementById("hFmt").value;
+      const hdrs = [
+        ["Content-Security-Policy", `default-src 'self'; script-src ${scr}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-ancestors 'none';`],
+        ["Referrer-Policy", "strict-origin-when-cross-origin"],
+        ["Permissions-Policy", "camera=(), microphone=(), geolocation=()"]
+      ];
+      if (document.getElementById("oHsts").checked) hdrs.unshift(["Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload"]);
+      if (document.getElementById("oFrame").checked) hdrs.push(["X-Frame-Options", "DENY"]);
+      if (document.getElementById("oNosniff").checked) hdrs.push(["X-Content-Type-Options", "nosniff"]);
+
+      let text = "";
+      if (fmt === "headers") text = "/*\n" + hdrs.map(([k, v]) => `  ${k}: ${v}`).join("\n");
+      else if (fmt === "nginx") text = hdrs.map(([k, v]) => `add_header ${k} "${v}" always;`).join("\n");
+      else text = JSON.stringify({ headers: [{ source: "/(.*)", headers: hdrs.map(([key, value]) => ({ key, value })) }] }, null, 2);
+      document.getElementById("out").textContent = text;
+    }
+    ["hScr","hFmt","oHsts","oFrame","oNosniff"].forEach(id => { const el = document.getElementById(id); el.oninput = build; el.onchange = build; });
+    document.getElementById("bCopy").onclick = async () => { await navigator.clipboard.writeText(document.getElementById("out").textContent); document.getElementById("status").textContent = "Copied security headers config!"; };
+    build();</script>
+</body>
+</html>
