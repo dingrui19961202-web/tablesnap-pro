@@ -85,20 +85,30 @@ function renderBufferBar() {
 
 function renderDatasets() {
   const list = $("datasetList");
-  list.innerHTML = "";
+  list.replaceChildren();
   $("datasetCount").textContent = String(state.datasets.length);
 
   state.datasets.forEach((ds, idx) => {
     const card = document.createElement("div");
     card.className = `ds-card ${!state.usingBuffer && idx === state.activeIndex ? "active" : ""}`;
     const isLockedList = ds.kind === "list" && !state.isPro;
-    card.innerHTML = `
-      <div class="ds-top">
-        <span class="ds-kind ${ds.kind}">${ds.kind}${isLockedList ? " · PRO" : ""}</span>
-        <span class="ds-dims">${ds.rowCount}×${ds.colCount}</span>
-      </div>
-      <div class="ds-label" title="${ds.label.replace(/"/g, "&quot;")}">${ds.label}</div>
-    `;
+
+    const top = document.createElement("div");
+    top.className = "ds-top";
+    const kindSpan = document.createElement("span");
+    kindSpan.className = `ds-kind ${ds.kind}`;
+    kindSpan.textContent = `${ds.kind}${isLockedList ? " · PRO" : ""}`;
+    const dimsSpan = document.createElement("span");
+    dimsSpan.className = "ds-dims";
+    dimsSpan.textContent = `${ds.rowCount}×${ds.colCount}`;
+    top.append(kindSpan, dimsSpan);
+
+    const lbl = document.createElement("div");
+    lbl.className = "ds-label";
+    lbl.title = ds.label;
+    lbl.textContent = ds.label;
+
+    card.append(top, lbl);
     card.addEventListener("click", async () => {
       state.usingBuffer = false;
       state.activeIndex = idx;
@@ -122,7 +132,7 @@ function renderColumns() {
     return;
   }
   sec.classList.remove("hidden");
-  wrap.innerHTML = "";
+  wrap.replaceChildren();
   ds.headers.forEach((h, i) => {
     const pill = document.createElement("button");
     const on = state.selectedCols.includes(i);
@@ -165,8 +175,8 @@ function renderPreview() {
 
   const head = $("previewHead");
   const body = $("previewBody");
-  head.innerHTML = "";
-  body.innerHTML = "";
+  head.replaceChildren();
+  body.replaceChildren();
 
   const htr = document.createElement("tr");
   cleaned.headers.forEach((h) => {
