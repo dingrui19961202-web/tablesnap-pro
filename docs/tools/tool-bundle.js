@@ -95,9 +95,11 @@ export function buildXlsx(headers, rows, sheetName = "Sheet1") {
 export function parseCSV(text) {
   const s = text.replace(/^\uFEFF/, "").trim();
   if (!s) return { headers: [], rows: [] };
-  // Detect TSV vs CSV
   const firstLine = s.split(/\r?\n/)[0] || "";
-  const delim = (firstLine.split("\t").length > firstLine.split(",").length) ? "\t" : ",";
+  const tabCount = firstLine.split("\t").length;
+  const commaCount = firstLine.split(",").length;
+  const semiCount = firstLine.split(";").length;
+  const delim = tabCount >= commaCount && tabCount > 1 ? "\t" : (semiCount > commaCount && semiCount > 1 ? ";" : ",");
   const rows = [];
   let row = [], cell = "", inQuotes = false;
   for (let i = 0; i < s.length; i++) {
@@ -159,6 +161,148 @@ export function parseJsonToTable(text) {
   return { headers, rows };
 }
 
+export function parseMarkdownTable(text) {
+  const lines = text.trim().split(/\r?\n/).map((l) => l.trim()).filter((l) => l.includes("|"));
+  if (lines.length < 2) throw new Error("Paste a Markdown table with at least a header row and separator row (|---|---|).");
+  const splitRow = (line) => {
+    const stripped = line.replace(/^\|/, "").replace(/\|$/, "");
+    const cells = [];
+    let cur = "";
+    for (let i = 0; i < stripped.length; i++) {
+      if (stripped[i] === "\\" && stripped[i + 1] === "|") { cur += "|"; i++; }
+      else if (stripped[i] === "|") { cells.push(cur.trim()); cur = ""; }
+      else cur += stripped[i];
+    }
+    cells.push(cur.trim());
+    return cells;
+  };
+  const isSep = (cells) => cells.every((c) => /^:?-{2,}:?$/.test(c.replace(/\s+/g, "")));
+  const parsed = lines.map(splitRow);
+  const headers = parsed[0];
+  const dataRows = parsed.slice(1).filter((r) => !isSep(r));
+  const maxC = Math.max(headers.length, ...dataRows.map((r) => r.length));
+  const pad = (r) => { const x = [...r]; while (x.length < maxC) x.push(""); return x; };
+  return { headers: pad(headers), rows: dataRows.map(pad) };
+}
+
+export function parseSqlInsert(text) {
+  const headers = [];
+  const rows = [];
+  const stmtRe = /INSERT\s+INTO\s+[`"\[]?[\w.\-]+[`"\]]?\s*(?:\(([^)]+)\))?\s*VALUES\s*([\s\S]*?)(?:;|$)/gi;
+  let m;
+  while ((m = stmtRe.exec(text)) !== null) {
+    if (m[1] && headers.length === 0) {
+      m[1].split(",").forEach((c) => headers.push(c.trim().replace(/^[`"\[]|[`"\]]$/g, "")));
+    }
+    const valBlock = m[2];
+    let i = 0;
+    while (i < valBlock.length) {
+      if (valBlock[i] === "(") {
+        i++;
+        const row = [];
+        let cur = "", inStr = false, quote = "";
+        while (i < valBlock.length) {
+          const ch = valBlock[i];
+          if (inStr) {
+            if (ch === quote && valBlock[i + 1] === quote) { cur += quote; i += 2; continue; }
+            if (ch === "\\" && i + 1 < valBlock.length) { cur += valBlock[i + 1]; i += 2; continue; }
+            if (ch === quote) { inStr = false; i++; continue; }
+            cur += ch; i++;
+          } else {
+            if (ch === "'" || ch === '"') { inStr = true; quote = ch; i++; continue; }
+            if (ch === ",") { row.push(cur.trim() === "NULL" ? "" : cur.trim()); cur = ""; i++; continue; }
+            if (ch === ")") { row.push(cur.trim() === "NULL" ? "" : cur.trim()); i++; break; }
+            cur += ch; i++;
+          }
+        }
+        if (row.length) rows.push(row);
+      } else {
+        i++;
+      }
+    }
+  }
+  if (!rows.length) throw new Error("No SQL INSERT INTO ... VALUES (...) statements found.");
+  const maxC = Math.max(headers.length, ...rows.map((r) => r.length));
+  while (headers.length < maxC) headers.push(`col_${headers.length + 1}`);
+  const normRows = rows.map((r) => { const x = [...r]; while (x.length < maxC) x.push(""); return x; });
+  return { headers, rows: normRows };
+}
+
+export function parseXmlToTable(text) {
+  const doc = new DOMParser().parseFromString(text.trim(), "application/xml");
+  if (doc.querySelector("parsererror")) throw new Error("Invalid XML syntax. Check opening and closing tags.");
+  const root = doc.documentElement;
+  let records = Array.from(root.children);
+  if (records.length === 1 && records[0].children.length > 0) {
+    records = Array.from(records[0].children);
+  }
+  if (!records.length) throw new Error("No repeating child elements found in XML.");
+  const flat = records.map((el) => {
+    const obj = {};
+    for (const attr of Array.from(el.attributes || [])) obj[`@${attr.name}`] = attr.value;
+    const walk = (node, pfx = "") => {
+      const kids = Array.from(node.children || []);
+      if (!kids.length) {
+        const k = pfx || node.tagName;
+        obj[k] = (node.textContent || "").trim();
+      } else {
+        for (const kEl of kids) {
+          const key = pfx ? `${pfx}.${kEl.tagName}` : kEl.tagName;
+          for (const a of Array.from(kEl.attributes || [])) obj[`${key}@${a.name}`] = a.value;
+          if (kEl.children.length) walk(kEl, key);
+          else obj[key] = (kEl.textContent || "").trim();
+        }
+      }
+    };
+    walk(el, "");
+    return obj;
+  });
+  const keySet = new Set();
+  flat.forEach((o) => Object.keys(o).forEach((k) => keySet.add(k)));
+  const headers = Array.from(keySet);
+  const rows = flat.map((o) => headers.map((h) => String(o[h] ?? "")));
+  return { headers, rows };
+}
+
+export function parseSimpleYaml(text) {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith("#"));
+  const items = [];
+  let current = null;
+  const unquote = (v) => {
+    const s = v.trim();
+    if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) return s.slice(1, -1);
+    return s;
+  };
+  for (const rawLine of lines) {
+    const line = rawLine.replace(/\t/g, "  ");
+    const listMatch = line.match(/^\s*-\s+([^:]+):\s*(.*)$/);
+    if (listMatch) {
+      if (current) items.push(current);
+      current = { [listMatch[1].trim()]: unquote(listMatch[2]) };
+      continue;
+    }
+    const bareItem = line.match(/^\s*-\s+(.*)$/);
+    if (bareItem) {
+      if (current) items.push(current);
+      current = { value: unquote(bareItem[1]) };
+      continue;
+    }
+    const kv = line.match(/^\s*([^:]+):\s*(.*)$/);
+    if (kv) {
+      if (!current) current = {};
+      if (kv[2].trim() === "" && !line.startsWith(" ")) continue;
+      current[kv[1].trim()] = unquote(kv[2]);
+    }
+  }
+  if (current) items.push(current);
+  if (!items.length) throw new Error("Paste a YAML list of objects (e.g., '- name: Alice').");
+  const keySet = new Set();
+  items.forEach((o) => Object.keys(o).forEach((k) => keySet.add(k)));
+  const headers = Array.from(keySet);
+  const rows = items.map((o) => headers.map((h) => String(o[h] ?? "")));
+  return { headers, rows };
+}
+
 export function cleanTable(headers, rows, opts = {}) {
   const { trim = true, dropEmpty = true, dedupe = false, cleanNumbers = false } = opts;
   const cleanCell = (v) => {
@@ -194,6 +338,40 @@ export function toMarkdown(headers, rows) {
     "| " + headers.map(() => "---").join(" | ") + " |",
     ...rows.map((r) => "| " + r.map(esc).join(" | ") + " |")
   ].join("\n");
+}
+
+export function toJsonString(headers, rows, autoType = true) {
+  const objs = rows.map((r) => {
+    const o = {};
+    headers.forEach((h, i) => {
+      const val = r[i] ?? "";
+      if (autoType) {
+        if (val === "true") o[h] = true;
+        else if (val === "false") o[h] = false;
+        else if (isNum(val)) o[h] = Number(val);
+        else o[h] = val;
+      } else {
+        o[h] = val;
+      }
+    });
+    return o;
+  });
+  return JSON.stringify(objs, null, 2);
+}
+
+export function toSqlInsert(headers, rows, tableName = "imported_data") {
+  const safeTable = tableName.replace(/[^a-zA-Z0-9_]/g, "_") || "imported_data";
+  const cols = headers.map((h) => `"${String(h).replace(/[^a-zA-Z0-9_]/g, "_")}"`).join(", ");
+  const lines = rows.map((r) => {
+    const vals = headers.map((_, i) => {
+      const v = String(r[i] ?? "");
+      if (v === "") return "NULL";
+      if (isNum(v)) return v.trim();
+      return `'${v.replace(/'/g, "''")}'`;
+    }).join(", ");
+    return `INSERT INTO ${safeTable} (${cols}) VALUES (${vals});`;
+  });
+  return lines.join("\n");
 }
 
 export function downloadFile(content, filename, mime) {

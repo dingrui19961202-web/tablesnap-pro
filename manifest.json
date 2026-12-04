@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TableSnap Pro — Web Table & List to Excel",
   "short_name": "TableSnap Pro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "One-click extract, clean, and export any HTML table or repeating card list to Excel (.xlsx), CSV, JSON, or Markdown. 100% local & private.",
   "permissions": [
     "activeTab",
@@ -10,7 +10,7 @@
     "storage"
   ],
   "host_permissions": [
-    "https://tablesnap-license.workers.dev/*"
+    "https://tablesnap-license.tablesnap-studio.workers.dev/*"
   ],
   "action": {
     "default_popup": "src/popup.html",

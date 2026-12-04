@@ -20,15 +20,23 @@ function jsonResp(data, status = 200) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "");
+
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+    if (request.method === "GET" && (path === "" || path === "/health")) {
+      return jsonResp({
+        ok: true,
+        service: "tablesnap-license",
+        configured: Boolean(env.CREEM_API_KEY)
+      });
     }
     if (request.method !== "POST") {
       return jsonResp({ error: "Method not allowed" }, 405);
     }
 
-    const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, "");
     let body;
     try {
       body = await request.json();
@@ -54,10 +62,13 @@ export default {
       });
       const data = await resp.json().catch(() => ({}));
       const active = resp.ok && (data.status === "active" || Boolean(data.instance?.id));
+      const errMsg = Array.isArray(data.message)
+        ? data.message.join("; ")
+        : (data.message || "Invalid or already exhausted license key.");
       return jsonResp(
         active
-          ? { active: true, instance_id: data.instance?.id || "", status: data.status || "active" }
-          : { active: false, error: data.message || "Invalid or already exhausted license key." },
+          ? { active: true, instance_id: data.instance?.id || "", status: data.status || "active", product_id: data.product_id || "" }
+          : { active: false, error: String(errMsg) },
         active ? 200 : 400
       );
     }
