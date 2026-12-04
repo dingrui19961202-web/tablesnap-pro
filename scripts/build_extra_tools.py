@@ -580,6 +580,8 @@ urls = [
     "https://tablesnappro.xyz/",
     "https://tablesnappro.xyz/siteaudit.html",
     "https://tablesnappro.xyz/sheetsnap.html",
+    "https://tablesnappro.xyz/envguard.html",
+    "https://tablesnappro.xyz/tokenmeter.html",
     "https://tablesnappro.xyz/privacy.html",
 ] + [f"https://tablesnappro.xyz/tools/{slug}" for slug in existing_tools]
 
