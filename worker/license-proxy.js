@@ -4,10 +4,14 @@
  * Free tier handles 100,000 requests/day at $0 cost.
  */
 const CREEM_BASE = "https://api.creem.io/v1/licenses";
+const CREEM_CHECKOUTS = "https://api.creem.io/v1/checkouts";
+const ALL_ACCESS_PRODUCT_ID = "prod_6e65iaefnTEux23nBBGNTg";
+const LAUNCH_DISCOUNT_CODE = "DEV999";
+const FALLBACK_PRODUCT_URL = "https://www.creem.io/product/prod_6e65iaefnTEux23nBBGNTg";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type"
 };
 
@@ -33,6 +37,33 @@ export default {
         configured: Boolean(env.CREEM_API_KEY)
       });
     }
+    if (request.method === "GET" && (path === "/buy" || path === "/checkout")) {
+      if (!env.CREEM_API_KEY) {
+        return Response.redirect(FALLBACK_PRODUCT_URL, 302);
+      }
+      const src = (url.searchParams.get("src") || "direct").slice(0, 40);
+      const code = (url.searchParams.get("code") || LAUNCH_DISCOUNT_CODE).slice(0, 32);
+      try {
+        const resp = await fetch(CREEM_CHECKOUTS, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": env.CREEM_API_KEY
+          },
+          body: JSON.stringify({
+            product_id: ALL_ACCESS_PRODUCT_ID,
+            discount_code: code,
+            success_url: "https://tablesnappro.xyz/?purchased=1",
+            metadata: { source: src, promo: code }
+          })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.checkout_url) {
+          return Response.redirect(data.checkout_url, 302);
+        }
+      } catch {}
+      return Response.redirect(FALLBACK_PRODUCT_URL, 302);
+    }
     if (request.method !== "POST") {
       return jsonResp({ error: "Method not allowed" }, 405);
     }
@@ -48,7 +79,7 @@ export default {
       return jsonResp({ error: "License service not yet configured" }, 503);
     }
 
-    if (path === "/activate") {
+    if (path === "/activate" || (path === "/api/validate" && !body.instance_id)) {
       const resp = await fetch(`${CREEM_BASE}/activate`, {
         method: "POST",
         headers: {
@@ -57,7 +88,7 @@ export default {
         },
         body: JSON.stringify({
           key: String(body.key || "").trim(),
-          instance_name: String(body.instance_name || "Browser").slice(0, 64)
+          instance_name: String(body.instance_name || "IDE-Client").slice(0, 64)
         })
       });
       const data = await resp.json().catch(() => ({}));
@@ -67,13 +98,13 @@ export default {
         : (data.message || "Invalid or already exhausted license key.");
       return jsonResp(
         active
-          ? { active: true, instance_id: data.instance?.id || "", status: data.status || "active", product_id: data.product_id || "" }
-          : { active: false, error: String(errMsg) },
+          ? { valid: true, active: true, instance_id: data.instance?.id || "", status: data.status || "active", product_id: data.product_id || "" }
+          : { valid: false, active: false, error: String(errMsg) },
         active ? 200 : 400
       );
     }
 
-    if (path === "/validate") {
+    if (path === "/validate" || path === "/api/validate") {
       const resp = await fetch(`${CREEM_BASE}/validate`, {
         method: "POST",
         headers: {
@@ -86,8 +117,10 @@ export default {
         })
       });
       const data = await resp.json().catch(() => ({}));
+      const ok = resp.ok && data.status === "active";
       return jsonResp({
-        active: resp.ok && data.status === "active",
+        valid: ok,
+        active: ok,
         status: data.status || (resp.ok ? "active" : "invalid")
       });
     }
